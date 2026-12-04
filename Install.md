@@ -56,3 +56,5 @@ beerus reset beerus
 ```
 
 `doctor` finds leftovers, such as databases of banks that no longer exist. `beerus doctor --fix` removes them. `reset` deletes every database this Beerus created and clears `.beerus`. It can't be undone.
+
+If something goes wrong, see [Troubleshooting](Troubleshooting).

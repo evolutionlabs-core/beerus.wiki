@@ -84,19 +84,35 @@ beerus fault drop-response --bank bank-a
 
 The next transfer sent from Bank A goes through, but the answer never reaches the caller. It applies to transfers made with `beerus transfer` and to `POST /transfers` on the [Business API](Business-API). Only a successful answer is dropped. `beerus transfer` gives up after 10 seconds. A business API call gets no answer and its connection is cut after 30 seconds.
 
-```
-beerus: Bank A is not running or cannot be reached. Run beerus get banks to see its state, then try again.
+```bash
+beerus transfer --from ADA_ACCOUNT --from-bank bank-a --to TUNDE_ACCOUNT --to-bank bank-b --amount 400
 ```
 
-The money moved anyway. Send it again with the same idempotency key to get the real answer. Nothing moves twice:
+```
+beerus: Bank A got the request but sent no answer, so it may have gone through. Retry with the same idempotency key to get the result. The key is idk_xa4qqe7n9bxt0z40.
+```
+
+The money moved anyway. The key in the message is the one to send again, even if you didn't give one: `beerus transfer` makes a key when you leave `--idempotency-key` out, and prints it when the answer is lost. Send the same transfer again with that key to get the real answer. Nothing moves twice:
 
 ```bash
-beerus transfer --from ADA_ACCOUNT --from-bank bank-a --to TUNDE_ACCOUNT --to-bank bank-b --amount 400 --idempotency-key drop-test-1
+beerus transfer --from ADA_ACCOUNT --from-bank bank-a --to TUNDE_ACCOUNT --to-bank bank-b --amount 400 --idempotency-key idk_xa4qqe7n9bxt0z40
 ```
 
 ```
-Session 000001261204124724165960248001: success at Fri 4 Dec 2026 12:47 WAT
+Sending ₦400.00 to Tunde Bello at Bank B.
+Session 000001261204171618501806137804: success at Fri 4 Dec 2026 17:16 WAT
+No charges. Total debit ₦400.00. Balance ₦49,600.00.
 ```
+
+Ada was debited ₦400 once, not twice.
+
+The control API answers `504 no_answer`. Rerun the request with the same `Idempotency-Key` header and it answers `200` with `Idempotent-Replayed: true`:
+
+```json
+{"error":{"code":"no_answer","message":"Bank A got the request but sent no answer, so it may have gone through. Retry with the same idempotency key to get the result.","request_id":"req_xxtqxc5qwbfg3c6e"}}
+```
+
+A bank that can't be reached at all answers `503 unavailable` instead.
 
 ## Hold settlement
 

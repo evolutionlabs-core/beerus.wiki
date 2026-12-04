@@ -21,6 +21,7 @@
 - [Webhook events](Webhook-events)
 - [Error codes](Error-codes)
 - [Environment variables](Environment-variables)
+- [Troubleshooting](Troubleshooting)
 
 **Examples**
 - [Beerus Fintech](https://github.com/evolutionlabs-core/beerus-fintech)

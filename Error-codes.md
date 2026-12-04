@@ -92,6 +92,7 @@ The CLI's calls to a bank. Deposits, withdrawals and transfers can return:
 | ------ | --------------- | ------------------------------------------------------------------------------------- |
 | 422    | `balance_cap`   | The account would hold more than its tier allows                                      |
 | 422    | `daily_limit`   | The sending account reached its daily limit                                           |
+| 504    | `no_answer`     | A transfer went through but the bank's answer was lost. Rerun it with the same `Idempotency-Key`. See [Faults](Faults#drop-the-answer) |
 
 A refused transfer also has the NIP `response_code` `61`.
 
