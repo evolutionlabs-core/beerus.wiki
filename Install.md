@@ -1,6 +1,6 @@
 ## 1. Install Postgres
 
-Beerus keeps its data in Postgres 17.
+Beerus keeps its data in Postgres.
 
 macOS:
 

@@ -15,7 +15,7 @@ Each webhook is a `POST` of a JSON body to the business's `--webhook-url`, with 
 | `webhook-signature` | `v1a,` and a base64 Ed25519 signature of `webhook-id.webhook-timestamp.body` |
 
 ```
-webhook-id: transfer.credited:000006261204124202288882816363
+webhook-id: transfer.credited:000002261204124202288882816363
 webhook-timestamp: 1796384523
 webhook-signature: v1a,E3pTSAqvWfUH0bPMKc0uilQN0cO4zaOjDjm7XfGd2lTyNj/fYqfekn9VUuz2ijwcRi0jkpED2uyhth+IQ1H2BQ==
 ```
@@ -29,7 +29,7 @@ A NIP transfer from another bank was credited to the pool or a virtual account. 
 ```json
 {
   "event": "transfer.credited",
-  "session_id": "000006261204124202288882816363",
+  "session_id": "000002261204124202288882816363",
   "account_number": "0000000036",
   "customer_ref": "cus_ada",
   "amount_minor": 200000,
@@ -37,7 +37,7 @@ A NIP transfer from another bank was credited to the pool or a virtual account. 
   "from": {
     "name": "Tunde Bello",
     "account_number": "0000000019",
-    "bank_code": "000006",
+    "bank_code": "000002",
     "bank_name": "Bank B"
   },
   "credited_at": "2026-12-04T12:42:02.619+01:00"
@@ -68,7 +68,7 @@ A NIP send from the pool reached the other bank, whether NIBSS answered at once 
 {
   "event": "transfer.succeeded",
   "reference": "send_001",
-  "session_id": "000005261204124225167874326467",
+  "session_id": "000001261204124225167874326467",
   "response_code": "00",
   "finished_at": "2026-12-04T12:42:25.976+01:00"
 }

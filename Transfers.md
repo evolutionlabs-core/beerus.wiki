@@ -8,7 +8,7 @@ beerus transfer --from ADA_ACCOUNT --from-bank bank-a --to TUNDE_ACCOUNT --to-ba
 
 ```
 Sending ₦10,000.00 to Tunde Bello at Bank B.
-Session 000005261204123934848592128088: success at Fri 4 Dec 2026 12:39 WAT
+Session 000001261204123934848592128088: success at Fri 4 Dec 2026 12:39 WAT
 Charges: fee ₦10.00, VAT ₦0.75 and stamp duty ₦50.00. Total debit ₦10,060.75. Balance ₦38,438.75.
 ```
 
@@ -76,7 +76,9 @@ The daily limit is a Beerus placeholder, not a CBN figure. A business's pool acc
 A pending transfer looks like this:
 
 ```
+Sending ₦10,000.00 to Tunde Bello at Bank B.
 Session SESSION_ID: pending. Beerus will check with NIBSS at Fri 4 Dec 2026 12:47 WAT. Run beerus nip status SESSION_ID.
+Charges: fee ₦10.00, VAT ₦0.75 and stamp duty ₦50.00. Total debit ₦10,060.75. Balance ₦38,438.75.
 ```
 
 NIBSS asks the receiving bank what happened after `tsq_after`, 2 minutes by default (set it in the [Setup file](Setup-file)). If Tunde was credited, the transfer succeeds. If not, Ada's debit is reversed. To make a transfer time out on purpose, see [Faults](Faults). The NIP codes are on [Error codes](Error-codes).
@@ -90,8 +92,8 @@ beerus nip status SESSION_ID
 ```
 
 ```
-Session 000005261204123934848592128088: success at Fri 4 Dec 2026 12:39 WAT
-Amount ₦10,000.00 from 0000000012 (bank code 000005) to 0000000019 (bank code 000006), started at Fri 4 Dec 2026 12:39 WAT.
+Session 000001261204123934848592128088: success at Fri 4 Dec 2026 12:39 WAT
+Amount ₦10,000.00 from 0000000012 (bank code 000001) to 0000000019 (bank code 000002), started at Fri 4 Dec 2026 12:39 WAT.
 ```
 
 This asks NIBSS now, instead of waiting for its next check.
@@ -117,8 +119,9 @@ Banks are named by their NIP code here. `beerus nip participants` lists them.
 
 ## Only setup banks exist
 
-A transfer to a bank that isn't in this Beerus fails, and so does one to an account number the bank doesn't have:
+A transfer to a bank that isn't in this Beerus fails, and so does one to an account number the bank doesn't have. Nothing is debited:
 
 ```
+beerus: Find bank "bank-z": not in the NIBSS directory.
 beerus: That is not a valid account at Bank B, so nothing was debited.
 ```

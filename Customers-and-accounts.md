@@ -48,7 +48,7 @@ Deposited ₦50,000.00 into account 0000000012 at bank-a. Balance ₦50,000.00.
 Withdrew ₦1,500.50 from account 0000000012 at bank-a. Balance ₦48,499.50.
 ```
 
-`--amount` is in naira: `50000` or `1500.50`. No commas or underscores.
+`--amount` is in naira, with at most two decimals: `50000`, `50,000` or `1500.50`.
 
 You can't withdraw more than the balance. `--idempotency-key KEY` makes a rerun safe: the same key never moves money twice.
 
@@ -63,6 +63,7 @@ beerus accounts --bank bank-a --customer ADA_ID
 ```
 NUBAN       OWNER    CUSTOMER                  TYPE     STATUS  BALANCE
 0000000012  Ada Obi  cus_twfpcoisp6zo5ay2bp3v  savings  active  ₦48,499.50
+1 account on this page.
 ```
 
 `--customer` shows one customer's accounts, which is also how you check a balance.
@@ -77,8 +78,11 @@ beerus statement ADA_ACCOUNT --bank bank-a
 DATE        TIME                      AMOUNT       BALANCE     NARRATION                                        SESSION
 2026-12-04  Fri 4 Dec 2026 12:39 WAT  ₦50,000.00   ₦50,000.00  CASH DEPOSIT
 2026-12-04  Fri 4 Dec 2026 12:39 WAT  −₦1,500.50   ₦48,499.50  CASH WITHDRAWAL
-2026-12-04  Fri 4 Dec 2026 12:39 WAT  −₦10,000.00  ₦38,499.50  NIP TRF TO Tunde Bello/Bank B/848592128088/Rent  000005261204123934848592128088
-2026-12-04  Fri 4 Dec 2026 12:39 WAT  −₦10.00      ₦38,489.50  NIP CHARGE 848592128088                          000005261204123934848592128088
+2026-12-04  Fri 4 Dec 2026 12:39 WAT  −₦10,000.00  ₦38,499.50  NIP TRF TO Tunde Bello/Bank B/848592128088/Rent  000001261204123934848592128088
+2026-12-04  Fri 4 Dec 2026 12:39 WAT  −₦10.00      ₦38,489.50  NIP CHARGE 848592128088                          000001261204123934848592128088
+2026-12-04  Fri 4 Dec 2026 12:39 WAT  −₦0.75       ₦38,488.75  VAT ON NIP CHARGE 848592128088                   000001261204123934848592128088
+2026-12-04  Fri 4 Dec 2026 12:39 WAT  −₦50.00      ₦38,438.75  STAMP DUTY 848592128088                          000001261204123934848592128088
+6 entries on this page.
 ```
 
 `BALANCE` is the balance after each line. `--from` and `--to` take dates as `YYYY-MM-DD`.

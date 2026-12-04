@@ -39,7 +39,7 @@ beerus fault timeout --bank bank-b --outcome credited
 The next transfer to Bank B gets no answer, so the sender sees it as pending:
 
 ```
-Session 000005261204124711088678379804: pending. Beerus will check with NIBSS at Fri 4 Dec 2026 12:49 WAT. Run beerus nip status 000005261204124711088678379804.
+Session 000001261204124711088678379804: pending. Beerus will check with NIBSS at Fri 4 Dec 2026 12:49 WAT. Run beerus nip status 000001261204124711088678379804.
 ```
 
 `--outcome` says what really happened at Bank B:
@@ -55,7 +55,7 @@ Session 000005261204124711088678379804: pending. Beerus will check with NIBSS at
 NIBSS checks after `tsq_after`, 2 minutes by default. `beerus nip status SESSION_ID` checks now:
 
 ```
-Session 000005261204124711088678379804: was pending; now success at Fri 4 Dec 2026 12:47 WAT
+Session 000001261204124711088678379804: was pending; now success at Fri 4 Dec 2026 12:47 WAT
 ```
 
 ### Find out sooner
@@ -82,7 +82,7 @@ See [Setup file](Setup-file).
 beerus fault drop-response --bank bank-a
 ```
 
-The next transfer sent from Bank A goes through, but the answer never reaches the caller: after 30 seconds the connection is cut. It applies to transfers made with `beerus transfer` and to `POST /transfers` on the [Business API](Business-API). Only a successful answer is dropped.
+The next transfer sent from Bank A goes through, but the answer never reaches the caller. It applies to transfers made with `beerus transfer` and to `POST /transfers` on the [Business API](Business-API). Only a successful answer is dropped. `beerus transfer` gives up after 10 seconds. A business API call gets no answer and its connection is cut after 30 seconds.
 
 ```
 beerus: Bank A is not running or cannot be reached. Run beerus get banks to see its state, then try again.
@@ -95,7 +95,7 @@ beerus transfer --from ADA_ACCOUNT --from-bank bank-a --to TUNDE_ACCOUNT --to-ba
 ```
 
 ```
-Session 000005261204124724165960248001: success at Fri 4 Dec 2026 12:47 WAT
+Session 000001261204124724165960248001: success at Fri 4 Dec 2026 12:47 WAT
 ```
 
 ## Hold settlement

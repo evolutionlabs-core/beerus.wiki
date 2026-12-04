@@ -7,7 +7,7 @@ Paths are relative to `BUSINESS_API_URL`, which `beerus business add` prints, su
 - Send the key on every call as `Authorization: Bearer BUSINESS_KEY`.
 - Bodies are JSON. A field the call doesn't know is refused.
 - Money is in kobo, in fields ending `_minor`.
-- Banks are named by their NIP code, such as `000006`.
+- Banks are named by their NIP code, such as `000002`.
 - Times are RFC 3339 in Lagos time.
 - Every response has a `Request-Id` header.
 
@@ -103,8 +103,8 @@ curl -H "Authorization: Bearer BUSINESS_KEY" BUSINESS_API_URL/banks
 ```json
 {
   "data": [
-    {"code": "000005", "name": "Bank A"},
-    {"code": "000006", "name": "Bank B"}
+    {"code": "000001", "name": "Bank A"},
+    {"code": "000002", "name": "Bank B"}
   ]
 }
 ```
@@ -114,7 +114,7 @@ curl -H "Authorization: Bearer BUSINESS_KEY" BUSINESS_API_URL/banks
 The name on an account at any bank. A virtual account shows `APP_NAME/CUSTOMER_NAME`.
 
 ```bash
-curl -H "Authorization: Bearer BUSINESS_KEY" "BUSINESS_API_URL/name-enquiry?bank_code=000006&account_number=0000000019"
+curl -H "Authorization: Bearer BUSINESS_KEY" "BUSINESS_API_URL/name-enquiry?bank_code=000002&account_number=0000000019"
 ```
 
 | Query | Type | What it is |
@@ -124,7 +124,7 @@ curl -H "Authorization: Bearer BUSINESS_KEY" "BUSINESS_API_URL/name-enquiry?bank
 
 ```json
 {
-  "bank_code": "000006",
+  "bank_code": "000002",
   "bank_name": "Bank B",
   "account_number": "0000000019",
   "account_name": "Tunde Bello"
@@ -149,7 +149,7 @@ What a send from the pool would cost. Nothing moves.
 
 ```bash
 curl -X POST -H "Authorization: Bearer BUSINESS_KEY" BUSINESS_API_URL/transfers/quote \
-  -d '{"bank_code":"000006","account_number":"0000000019","amount_minor":100000}'
+  -d '{"bank_code":"000002","account_number":"0000000019","amount_minor":100000}'
 ```
 
 | Field | Type | What it is |
@@ -213,7 +213,7 @@ Send money from the pool.
 
 ```bash
 curl -X POST -H "Authorization: Bearer BUSINESS_KEY" -H "Idempotency-Key: send_001" BUSINESS_API_URL/transfers \
-  -d '{"bank_code":"000006","account_number":"0000000019","amount_minor":100000,"narration":"Refund 1042"}'
+  -d '{"bank_code":"000002","account_number":"0000000019","amount_minor":100000,"narration":"Refund 1042"}'
 ```
 
 | Header | What it is |
@@ -230,7 +230,7 @@ The body is the same as for [`POST /transfers/quote`](#post-transfersquote).
   "to_bank": "bank-b",
   "to": "0000000019",
   "to_name": "Tunde Bello",
-  "session_id": "000005261204124225167874326467",
+  "session_id": "000001261204124225167874326467",
   "status": "success",
   "response_code": "00",
   "amount_minor": 100000,
@@ -277,7 +277,7 @@ curl -H "Authorization: Bearer BUSINESS_KEY" BUSINESS_API_URL/transfers/send_001
 {
   "reference": "send_001",
   "kind": "nip",
-  "session_id": "000005261204124225167874326467",
+  "session_id": "000001261204124225167874326467",
   "status": "success",
   "response_code": "00"
 }
@@ -380,7 +380,7 @@ curl -H "Authorization: Bearer BUSINESS_KEY" "BUSINESS_API_URL/statement?limit=2
       "posted_at": "2026-12-04T12:42:02.619+01:00",
       "value_date": "2026-12-04",
       "narration": "NIP TRF FRM Tunde Bello/Bank B/288882816363/Invoice 1042",
-      "session_id": "000006261204124202288882816363",
+      "session_id": "000002261204124202288882816363",
       "account_number": "0000000036",
       "customer_ref": "cus_ada"
     },
@@ -391,7 +391,7 @@ curl -H "Authorization: Bearer BUSINESS_KEY" "BUSINESS_API_URL/statement?limit=2
       "posted_at": "2026-12-04T12:42:12.705+01:00",
       "value_date": "2026-12-04",
       "narration": "NIP TRF FRM Tunde Bello/Bank B/479602594144/Top up",
-      "session_id": "000006261204124212479602594144",
+      "session_id": "000002261204124212479602594144",
       "account_number": "0000000029"
     }
   ],
@@ -422,13 +422,13 @@ curl -H "Authorization: Bearer BUSINESS_KEY" "BUSINESS_API_URL/statement?limit=2
 One NIP credit to your pool or a virtual account, in the same shape as the [`transfer.credited` webhook](Webhook-events#transfercredited). Use it to confirm a webhook before you credit your customer.
 
 ```bash
-curl -H "Authorization: Bearer BUSINESS_KEY" BUSINESS_API_URL/credits/000006261204124202288882816363
+curl -H "Authorization: Bearer BUSINESS_KEY" BUSINESS_API_URL/credits/000002261204124202288882816363
 ```
 
 ```json
 {
   "event": "transfer.credited",
-  "session_id": "000006261204124202288882816363",
+  "session_id": "000002261204124202288882816363",
   "account_number": "0000000036",
   "customer_ref": "cus_ada",
   "amount_minor": 200000,
@@ -436,7 +436,7 @@ curl -H "Authorization: Bearer BUSINESS_KEY" BUSINESS_API_URL/credits/0000062612
   "from": {
     "name": "Tunde Bello",
     "account_number": "0000000019",
-    "bank_code": "000006",
+    "bank_code": "000002",
     "bank_name": "Bank B"
   },
   "credited_at": "2026-12-04T12:42:02.619+01:00"
