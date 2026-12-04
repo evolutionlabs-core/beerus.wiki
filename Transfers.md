@@ -59,8 +59,10 @@ The fees follow the CBN's April 2026 exposure draft of the Guide to Charges. A t
 A customer account can send and withdraw up to its tier's daily limit: ₦50,000, ₦200,000 or ₦5,000,000. See the [tier table](Customers-and-accounts#open-an-account). Beyond that:
 
 ```
-beerus: Account 0000000012 has reached its daily limit.
+beerus: Account 0000000012 has used ₦40,000.00 of its ₦50,000.00 daily limit and ₦20,000.00 was asked for; send ₦10,000.00 or less today.
 ```
+
+Charges don't count toward the daily limit.
 
 An account also can't hold more than its tier's cap. A NIP transfer that would take the receiving account past it fails with code `61`, and the debit and charges are reversed:
 
