@@ -16,7 +16,7 @@ Then follow [Your first transfer](Your-first-transfer).
 | ------------------------------------------------- | -------------------------------------- |
 | Create banks, customers and accounts              | [Banks](Banks), [Customers and accounts](Customers-and-accounts) |
 | Send money between banks                          | [Transfers](Transfers)                 |
-| Connect my fintech to a sponsor bank              | [Businesses](Businesses), [Webhooks](Webhooks) |
+| Connect my application to a sponsor bank          | [Businesses](Businesses), [Webhooks](Webhooks) |
 | Make a bank go down or a transfer time out        | [Faults](Faults)                       |
 | Read a customer's accounts from my app            | [Connect](Connect)                     |
 | Save and share a setup                            | [Setup file](Setup-file)               |

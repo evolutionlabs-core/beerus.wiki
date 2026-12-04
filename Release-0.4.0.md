@@ -26,6 +26,14 @@ See [Faults](Faults).
 - `beerus fault drop-response` lets the next transfer go through and drops its answer, so your app has to find out what happened.
 - `beerus fault settlement-delay` holds a bank's settlement. Its customers are still credited, and its transfers settle after the hold.
 
+## Account tiers
+
+Every account has a KYC tier. See [Customers and accounts](Customers-and-accounts).
+
+- `beerus account open --tier 1|2|3` sets it, and `beerus account tier` changes it. Tier 1 is the default.
+- A tier sets the daily limit for sends and withdrawals, and the most an account can hold.
+- A deposit or transfer that would go past the cap is refused. A NIP credit past it fails with code `61`.
+
 ## Changes
 
 - Closing a bank that isn't ready yet is refused with "BANK is not ready, so its books cannot be checked. Try again soon.". Before, it could close without checking the bank for businesses.

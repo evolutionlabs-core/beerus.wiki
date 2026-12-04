@@ -56,13 +56,26 @@ The fees follow the CBN's April 2026 exposure draft of the Guide to Charges. A t
 
 ## Limits
 
-A customer account can send and withdraw up to ₦5,000,000 a day. Beyond that:
+A customer account can send and withdraw up to its tier's daily limit: ₦50,000, ₦200,000 or ₦5,000,000. See the [tier table](Customers-and-accounts#open-an-account). Beyond that:
 
 ```
 beerus: Account 0000000012 has reached its daily limit.
 ```
 
-The daily limit is a Beerus placeholder, not a CBN figure. A business's pool account has no daily limit: see [Businesses](Businesses).
+An account also can't hold more than its tier's cap. A NIP transfer that would take the receiving account past it fails with code `61`, and the debit and charges are reversed:
+
+```
+Sending ₦5,000.00 to Tunde Bello at Bank B.
+Session SESSION_ID: failed with code 61. The debit and its charges were reversed at Fri 4 Dec 2026 12:39 WAT. Balance ₦1,000,000.00.
+```
+
+A transfer within one bank that would do the same is refused, and nothing is debited:
+
+```
+beerus: The receiving account would hold more than its tier allows, so nothing was debited.
+```
+
+The limits come from section 16 of the CBN's July 2021 mobile money framework, applied to bank accounts. Beerus labels them a placeholder. A business's pool account has no daily limit and no cap: see [Businesses](Businesses).
 
 ## When it doesn't go through
 

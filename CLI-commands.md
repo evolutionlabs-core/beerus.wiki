@@ -24,7 +24,8 @@ Amounts are in naira, such as `10000` or `2500.50`. Errors print `beerus: MESSAG
 | `beerus bank purge BANK [--yes]` | Deletes a bank and its database | [Banks](Banks#delete-a-bank) |
 | `beerus customer create --name NAME --phone PHONE --dob YYYY-MM-DD` | Creates a customer | [Customers and accounts](Customers-and-accounts) |
 | `beerus customer close CUSTOMER_ID` | Closes a customer with no open accounts | [Customers and accounts](Customers-and-accounts#close-an-account-or-a-customer) |
-| `beerus account open --customer CUSTOMER_ID --type current\|savings` | Opens an account | [Customers and accounts](Customers-and-accounts#open-an-account) |
+| `beerus account open --customer CUSTOMER_ID --type current\|savings [--tier 1\|2\|3]` | Opens an account | [Customers and accounts](Customers-and-accounts#open-an-account) |
+| `beerus account tier ACCOUNT --tier N` | Moves an account to another KYC tier | [Customers and accounts](Customers-and-accounts#change-an-accounts-tier) |
 | `beerus account close ACCOUNT` | Closes an empty account | [Customers and accounts](Customers-and-accounts#close-an-account-or-a-customer) |
 | `beerus business add --name NAME [--webhook-url URL]` | Adds a business with a pool account and an API key | [Businesses](Businesses) |
 | `beerus business list` | A bank's businesses | [Businesses](Businesses#manage-businesses) |

@@ -11,7 +11,7 @@ Transfers and name enquiries carry a two-digit NIP response code. It's the same 
 | `25` | No record          | Name enquiry finds no account with that number. A status check gives `25` when the receiving bank never credited the session                            |
 | `51` | Insufficient funds | The sender's balance and overdraft don't cover the amount and its charges                                                                               |
 | `57` | Restricted         | The sending account is closed, frozen or post-no-debit, or the receiving account is frozen                                                               |
-| `61` | Over limit         | The sending account reached its daily limit, or the send would take the sending bank past its NIBSS net debit cap                                        |
+| `61` | Over limit         | The sending account reached its daily limit, the receiving account would go past its tier's balance cap, or the send would take the sending bank past its NIBSS net debit cap |
 | `91` | Unavailable        | NIBSS or the receiving bank can't be reached, or a bank is closed or not active                                                                          |
 | `96` | System error       | Anything else: a bad request, an unknown bank code, an amount too large to add charges to, a reused idempotency key, NIBSS refusing the send, or a credit that would overflow the receiving account |
 
@@ -69,6 +69,7 @@ When a quote or send is refused, the body also has the NIP `response_code` and t
 | 422    | `bank_closed`            | The receiving bank is closed                                                                            |
 | 422    | `insufficient_funds`     | The pool can't cover the amount and its charges                                                         |
 | 422    | `account_restricted`     | The pool account can't be debited                                                                       |
+| 422    | `balance_cap`            | The account would hold more than its tier allows                                                        |
 | 422    | `amount_too_large`       | The amount is too large to add the charges to                                                           |
 | 422    | `invalid_amount`         | The transfer would take a balance past the largest amount an account can hold                           |
 | 422    | `idempotency_key_reused` | The `Idempotency-Key` was used for a different transfer                                                 |
@@ -82,6 +83,17 @@ When a quote or send is refused, the body also has the NIP `response_code` and t
 | 503    | `nibss_unavailable`      | NIBSS can't be reached, or couldn't be asked about a transfer's status                                  |
 
 With a `drop-response` [fault](Faults), a `POST /business/v1/transfers` that went through gets no answer. The connection is cut after 30 seconds.
+
+### Bank and control API
+
+The CLI's calls to a bank. Deposits, withdrawals and transfers can return:
+
+| Status | Code            | When                                                                                  |
+| ------ | --------------- | ------------------------------------------------------------------------------------- |
+| 422    | `balance_cap`   | The account would hold more than its tier allows                                      |
+| 422    | `daily_limit`   | The sending account reached its daily limit                                           |
+
+A refused transfer also has the NIP `response_code` `61`.
 
 ### Connect partner API
 

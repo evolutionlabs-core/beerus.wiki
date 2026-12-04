@@ -50,7 +50,9 @@ Money is in kobo.
 
 A transfer that would take a bank past its cap is refused with code `61`, and nothing is debited. The default cap is ₦5,000,000,000 for commercial and digital banks and ₦500,000,000 for microfinance banks. Set your own with `net_debit_cap_minor` on a bank in the [Setup file](Setup-file).
 
-The caps, daily limits and CBN opening balances are Beerus placeholders, not CBN or NIBSS figures.
+The net debit caps and CBN opening balances are Beerus placeholders, not CBN or NIBSS figures.
+
+The daily limits and balance caps on customer accounts come from section 16 of the CBN's July 2021 mobile money framework, applied to bank accounts. Beerus labels them a placeholder. See [Transfers](Transfers#limits).
 
 ## Settle now
 

@@ -31,10 +31,36 @@ beerus account open --bank bank-a --customer ADA_ID --type savings
 ```
 
 ```
-Opened savings account 0000000012 for Ada Obi (cus_twfpcoisp6zo5ay2bp3v) at bank-a. Balance ₦0.00.
+Opened tier 1 savings account 0000000012 for Ada Obi (cus_twfpcoisp6zo5ay2bp3v) at bank-a. Balance ₦0.00.
 ```
 
-`--type` is `savings` or `current`. The account number is a 10-digit NUBAN. A customer can have more than one account.
+`--type` is `savings` or `current`. `--tier` is `1`, `2` or `3`, and is `1` when left out. The account number is a 10-digit NUBAN. A customer can have more than one account.
+
+A tier sets how much the account can send and withdraw in a day, and the most it can hold:
+
+| Tier | Sends and withdraws per day | Most it can hold |
+| ---- | --------------------------- | ---------------- |
+| 1    | ₦50,000                     | ₦300,000         |
+| 2    | ₦200,000                    | ₦500,000         |
+| 3    | ₦5,000,000                  | No cap           |
+
+The limits come from section 16 of the CBN's July 2021 mobile money framework, applied to bank accounts. Beerus labels them a placeholder.
+
+## Change an account's tier
+
+```bash
+beerus account tier ADA_ACCOUNT --bank bank-a --tier 2
+```
+
+```
+Account 0000000012 at bank-a is now tier 2. Balance ₦0.00.
+```
+
+You can't move an account down while its balance is above the new cap:
+
+```
+beerus: Account 0000000012 holds ₦500,000.00 and tier 1 allows ₦300,000.00; withdraw ₦200,000.00 first or choose a higher tier.
+```
 
 ## Put cash in and take it out
 
@@ -52,6 +78,19 @@ Withdrew ₦1,500.50 from account 0000000012 at bank-a. Balance ₦48,499.50.
 
 You can't withdraw more than the balance. `--idempotency-key KEY` makes a rerun safe: the same key never moves money twice.
 
+A deposit that would take the balance past the tier's cap is refused:
+
+```
+beerus: Account 0000000012 holds ₦250,000.00 and its tier allows ₦300,000.00; deposit ₦50,000.00 or less, or move it to a higher tier.
+beerus: Account 0000000012 holds ₦300,000.00, the most its tier allows; move it to a higher tier first.
+```
+
+A withdrawal past the daily limit is refused too:
+
+```
+beerus: Account 0000000012 has used ₦150,000.00 of its ₦200,000.00 daily limit and ₦100,000.00 was asked for; withdraw ₦50,000.00 or less today.
+```
+
 ## See customers and accounts
 
 ```bash
@@ -61,8 +100,8 @@ beerus accounts --bank bank-a --customer ADA_ID
 ```
 
 ```
-NUBAN       OWNER    CUSTOMER                  TYPE     STATUS  BALANCE
-0000000012  Ada Obi  cus_twfpcoisp6zo5ay2bp3v  savings  active  ₦48,499.50
+NUBAN       OWNER    CUSTOMER                  TYPE     TIER  STATUS  BALANCE
+0000000012  Ada Obi  cus_twfpcoisp6zo5ay2bp3v  savings  1     active  ₦48,499.50
 1 account on this page.
 ```
 
