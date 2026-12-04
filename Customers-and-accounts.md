@@ -1,0 +1,105 @@
+Create customers at a bank, open accounts for them, put cash in and take it out, and read statements.
+
+Every command takes `--bank`. Leave it out inside a `beerus use` shell: see [Banks](Banks).
+
+## Create a customer
+
+```bash
+beerus customer create --bank bank-a --name "Ada Obi" --phone 08031234567 --dob 1990-05-14 --username ada --password ada123
+```
+
+```
+Created customer cus_twfpcoisp6zo5ay2bp3v, Ada Obi, at bank-a. BVN 22900000054.
+Ada Obi can sign in to online banking as ada.
+```
+
+| Flag               | What it is                                                   |
+| ------------------ | ------------------------------------------------------------ |
+| `--name`           | Full name                                                    |
+| `--phone`          | Phone number, such as `08031234567`. Saved as `2348031234567` |
+| `--dob`            | Date of birth, as `YYYY-MM-DD`                               |
+| `--username`       | Online banking username. Optional                            |
+| `--password`       | Online banking password. Optional                            |
+| `--password-stdin` | Read the password from standard input instead                |
+
+NIBSS gives every customer a BVN. With a username and password, the customer can sign in to the bank's online banking site and link the bank through [Connect](Connect).
+
+## Open an account
+
+```bash
+beerus account open --bank bank-a --customer ADA_ID --type savings
+```
+
+```
+Opened savings account 0000000012 for Ada Obi (cus_twfpcoisp6zo5ay2bp3v) at bank-a. Balance ₦0.00.
+```
+
+`--type` is `savings` or `current`. The account number is a 10-digit NUBAN. A customer can have more than one account.
+
+## Put cash in and take it out
+
+```bash
+beerus deposit ADA_ACCOUNT --bank bank-a --amount 50000
+beerus withdraw ADA_ACCOUNT --bank bank-a --amount 1500.50
+```
+
+```
+Deposited ₦50,000.00 into account 0000000012 at bank-a. Balance ₦50,000.00.
+Withdrew ₦1,500.50 from account 0000000012 at bank-a. Balance ₦48,499.50.
+```
+
+`--amount` is in naira: `50000` or `1500.50`. No commas or underscores.
+
+You can't withdraw more than the balance. `--idempotency-key KEY` makes a rerun safe: the same key never moves money twice.
+
+## See customers and accounts
+
+```bash
+beerus customers --bank bank-a
+beerus accounts --bank bank-a
+beerus accounts --bank bank-a --customer ADA_ID
+```
+
+```
+NUBAN       OWNER    CUSTOMER                  TYPE     STATUS  BALANCE
+0000000012  Ada Obi  cus_twfpcoisp6zo5ay2bp3v  savings  active  ₦48,499.50
+```
+
+`--customer` shows one customer's accounts, which is also how you check a balance.
+
+## Read a statement
+
+```bash
+beerus statement ADA_ACCOUNT --bank bank-a
+```
+
+```
+DATE        TIME                      AMOUNT       BALANCE     NARRATION                                        SESSION
+2026-12-04  Fri 4 Dec 2026 12:39 WAT  ₦50,000.00   ₦50,000.00  CASH DEPOSIT
+2026-12-04  Fri 4 Dec 2026 12:39 WAT  −₦1,500.50   ₦48,499.50  CASH WITHDRAWAL
+2026-12-04  Fri 4 Dec 2026 12:39 WAT  −₦10,000.00  ₦38,499.50  NIP TRF TO Tunde Bello/Bank B/848592128088/Rent  000005261204123934848592128088
+2026-12-04  Fri 4 Dec 2026 12:39 WAT  −₦10.00      ₦38,489.50  NIP CHARGE 848592128088                          000005261204123934848592128088
+```
+
+`BALANCE` is the balance after each line. `--from` and `--to` take dates as `YYYY-MM-DD`.
+
+## Lists are paged
+
+`customers`, `accounts` and `statement` show one page at a time. `--limit` sets the page size, from 1 to 1000. Pass the `next_cursor` from the last page as `--cursor` for the next one. `--json` prints the raw response, including `next_cursor`.
+
+## Close an account or a customer
+
+```bash
+beerus account close ADA_ACCOUNT --bank bank-a
+beerus customer close ADA_ID --bank bank-a
+```
+
+An account must be empty before it closes. A customer must have no open accounts.
+
+```
+beerus: Account balance is not zero: account 0000000043 holds ₦1,000.00; move it out by transfer or cash first.
+```
+
+## Next
+
+Send money to another account: [Transfers](Transfers).
