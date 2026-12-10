@@ -14,37 +14,21 @@ A microfinance bank has no CBN account of its own. It settles through the bank n
 beerus nip positions
 ```
 
-```json
-{
-  "data": [
-    {
-      "bank_id": "bank-a",
-      "cap_source": "default",
-      "collateral_minor": null,
-      "headroom_minor": 499998000000,
-      "net_debit_cap_minor": 500000000000,
-      "next_session": "2026-12-04T18:00:00+01:00",
-      "nip_code": "000001",
-      "open_inward_minor": 0,
-      "open_outward_minor": 2000000,
-      "position_minor": 2000000
-    }
-  ]
-}
+```
+BANK    CODE    POSITION    OPEN IN     OPEN OUT    HEADROOM           SETTLES
+bank-a  000001  ₦20,000.00  ₦0.00       ₦20,000.00  ₦4,999,980,000.00  Thu 10 Dec 2026 18:00 WAT
+bank-b  000002  ₦0.00       ₦20,000.00  ₦0.00       ₦5,000,000,000.00  Thu 10 Dec 2026 18:00 WAT
 ```
 
-Money is in kobo.
+| Column     | What it is                                                     |
+| ---------- | -------------------------------------------------------------- |
+| `POSITION` | What the bank owes now: open out minus open in, never below zero |
+| `OPEN IN`  | Received and not settled yet                                   |
+| `OPEN OUT` | Sent and not settled yet                                       |
+| `HEADROOM` | How much more it can send before its net debit cap             |
+| `SETTLES`  | The next cutoff                                                |
 
-| Field                 | What it is                                                     |
-| --------------------- | -------------------------------------------------------------- |
-| `open_outward_minor`  | Sent and not settled yet                                       |
-| `open_inward_minor`   | Received and not settled yet                                   |
-| `position_minor`      | What the bank owes now: outward minus inward, never below zero |
-| `net_debit_cap_minor` | The most the bank may owe                                      |
-| `cap_source`          | `default`, or `configured` when the setup file sets the cap    |
-| `headroom_minor`      | How much more it can send before the cap                       |
-| `collateral_minor`    | The collateral set in the setup file, if any                   |
-| `next_session`        | The next cutoff                                                |
+Add `--json` for the full response, with money in kobo. It also has `net_debit_cap_minor`, `cap_source` (`default`, or `configured` when the setup file sets the cap) and `collateral_minor`.
 
 ## The net debit cap
 
@@ -72,14 +56,13 @@ Settles every open transfer now instead of waiting for the next cutoff.
 beerus nip settlement
 ```
 
-```json
-{
-  "problems": [],
-  "sessions": 5
-}
+```
+Balanced: 5 sessions posted.
 ```
 
-`sessions` is how many settlement sessions have been posted to the CBN. `problems` lists anything that doesn't add up: a cutoff that wasn't posted, transfers that should have settled and didn't, or a bank whose books disagree with the CBN. An empty list means NIBSS, the CBN and every bank agree.
+The count is how many settlement sessions have been posted to the CBN. When something doesn't add up, it prints `Not balanced:` and one line per problem: a cutoff that wasn't posted, transfers that should have settled and didn't, or a bank whose books disagree with the CBN. `Balanced` means NIBSS, the CBN and every bank agree.
+
+Add `--json` for `sessions` and the `problems` list.
 
 ## Hold a bank's settlement
 
@@ -89,4 +72,4 @@ beerus nip settlement
 beerus fault settlement-delay --bank bank-b --for 2h
 ```
 
-Bank B's customers are still credited, but its transfers stay out of settlement until the hold ends. They settle at the next cutoff after that. `beerus nip settlement` lists held banks under `delayed`, and `nip settle-now` skips them. See [Faults](Faults).
+Bank B's customers are still credited, but its transfers stay out of settlement until the hold ends. They settle at the next cutoff after that. `beerus nip settlement` lists held banks below its summary, and `nip settle-now` skips them. See [Faults](Faults).

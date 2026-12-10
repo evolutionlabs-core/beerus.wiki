@@ -6,7 +6,7 @@ Every `beerus` command, what it does, and the page that explains it. `beerus <co
 | -------- | ----------------------------------------------------------------------------------- |
 | `--bank` | The bank to work in. Left out inside a `beerus use` shell: see [Banks](Banks#pick-a-bank-to-work-in) |
 | `--dir`  | The state folder. `.beerus` in the current folder by default, or `BEERUS_DIR`       |
-| `--json` | Prints the API response as JSON instead of text                                     |
+| `--json` | Prints the API response as JSON instead of text, with money in kobo |
 | `--limit`, `--cursor` | Page through a list: see [Customers and accounts](Customers-and-accounts#lists-are-paged) |
 
 Amounts are in naira, such as `10000` or `2500.50`. Errors print `beerus: MESSAGE` and exit with `1`.

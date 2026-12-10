@@ -126,17 +126,16 @@ beerus fault settlement-delay --bank bank-b --for 2h
 Fault flt_8cd6c5324f9c799eab7a on bank-b: settlement held until Fri 4 Dec 2026 14:47 WAT.
 ```
 
-Bank B's customers are still credited, but every transfer to or from Bank B stays out of settlement until the hold ends. Then it settles at the next cutoff. `beerus nip settle-now` skips it, and `beerus nip settlement` lists it under `delayed`:
+Bank B's customers are still credited, but every transfer to or from Bank B stays out of settlement until the hold ends. Then it settles at the next cutoff. `beerus nip settle-now` skips it, and `beerus nip settlement` lists it:
 
-```json
-{
-  "delayed": [
-    { "bank_id": "bank-b", "transfers": 5, "until_at": "2026-12-04T14:47:41.479+01:00" }
-  ],
-  "problems": [],
-  "sessions": 5
-}
 ```
+Balanced: 5 sessions posted.
+
+BANK    TRANSFERS  STATE
+bank-b  2          held until Fri 4 Dec 2026 14:47 WAT
+```
+
+With `--json`, held banks are under `delayed`.
 
 The hold lives in NIBSS's memory, so restarting Beerus ends it. A bank that's closing can't be held. See [Settlement](Settlement).
 
